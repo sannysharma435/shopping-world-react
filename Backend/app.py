@@ -538,6 +538,125 @@ def reset_password():
             "error": str(error)
         }, 500
 
+# =========================
+# NEW: Server-Side Cart Sync Endpoints
+# =========================
+
+@app.route("/api/cart/<int:user_id>", methods=["GET"])
+def get_user_cart(user_id):
+    try:
+        db = get_db_connection()
+        cursor = db.cursor(dictionary=True)
+        cursor.execute(
+            "SELECT product_id as id, name, price, image, rating, category, quantity FROM cart_items WHERE user_id = %s",
+            (user_id,)
+        )
+        items = cursor.fetchall()
+        cursor.close()
+        db.close()
+        return {"cart": items}, 200
+    except Exception as error:
+        print("GET CART ERROR:", error)
+        return {"message": "Failed to fetch cart", "error": str(error)}, 500
+
+@app.route("/api/cart", methods=["POST"])
+def save_user_cart():
+    data = request.get_json() or {}
+    user_id = data.get("user_id")
+    cart_items = data.get("cart", [])
+
+    if not user_id:
+        return {"message": "User ID is required"}, 400
+
+    try:
+        db = get_db_connection()
+        cursor = db.cursor()
+        
+        cursor.execute("DELETE FROM cart_items WHERE user_id = %s", (user_id,))
+        
+        for item in cart_items:
+            cursor.execute(
+                """
+                INSERT INTO cart_items (user_id, product_id, name, price, image, rating, category, quantity)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                """,
+                (
+                    user_id,
+                    str(item.get("id", "")),
+                    item.get("name", "Product"),
+                    float(str(item.get("price", 0)).replace("₹", "").replace(",", "") or 0),
+                    item.get("image", ""),
+                    float(item.get("rating", 0) or 0),
+                    item.get("category", "Other"),
+                    int(item.get("quantity", 1))
+                )
+            )
+        db.commit()
+        cursor.close()
+        db.close()
+        return {"message": "Cart synced successfully"}, 200
+    except Exception as error:
+        print("SAVE CART ERROR:", error)
+        return {"message": "Failed to sync cart", "error": str(error)}, 500
+
+# =========================
+# NEW: Server-Side Wishlist Sync Endpoints
+# =========================
+
+@app.route("/api/wishlist/<int:user_id>", methods=["GET"])
+def get_user_wishlist(user_id):
+    try:
+        db = get_db_connection()
+        cursor = db.cursor(dictionary=True)
+        cursor.execute(
+            "SELECT product_id as id, name, price, image, rating FROM wishlist_items WHERE user_id = %s",
+            (user_id,)
+        )
+        items = cursor.fetchall()
+        cursor.close()
+        db.close()
+        return {"wishlist": items}, 200
+    except Exception as error:
+        print("GET WISHLIST ERROR:", error)
+        return {"message": "Failed to fetch wishlist", "error": str(error)}, 500
+
+@app.route("/api/wishlist", methods=["POST"])
+def save_user_wishlist():
+    data = request.get_json() or {}
+    user_id = data.get("user_id")
+    wishlist_items = data.get("wishlist", [])
+
+    if not user_id:
+        return {"message": "User ID is required"}, 400
+
+    try:
+        db = get_db_connection()
+        cursor = db.cursor()
+        cursor.execute("DELETE FROM wishlist_items WHERE user_id = %s", (user_id,))
+        
+        for item in wishlist_items:
+            cursor.execute(
+                """
+                INSERT INTO wishlist_items (user_id, product_id, name, price, image, rating)
+                VALUES (%s, %s, %s, %s, %s, %s)
+                """,
+                (
+                    user_id,
+                    str(item.get("id", "")),
+                    item.get("name", "Product"),
+                    float(str(item.get("price", 0)).replace("₹", "").replace(",", "") or 0),
+                    item.get("image", ""),
+                    float(item.get("rating", 0) or 0)
+                )
+            )
+        db.commit()
+        cursor.close()
+        db.close()
+        return {"message": "Wishlist synced successfully"}, 200
+    except Exception as error:
+        print("SAVE WISHLIST ERROR:", error)
+        return {"message": "Failed to sync wishlist", "error": str(error)}, 500
+
 @app.route("/api/orders", methods=["POST"])
 def create_order():
     data = request.get_json()

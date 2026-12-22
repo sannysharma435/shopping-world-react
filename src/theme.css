@@ -1,4 +1,19 @@
 :root {
+    --type-caption: 0.75rem;
+    --type-small: 0.875rem;
+    --type-body: 1rem;
+    --type-subtitle: 1.125rem;
+    --type-heading: 1.5rem;
+    --type-title: 2rem;
+    --type-display: clamp(2.5rem, 5vw, 4.75rem);
+    --color-copy-muted: #9ca8bb;
+    --color-copy-subtle: #7a90b0;
+    --radius-small: 0.5rem;
+    --radius-control: 0.8125rem;
+    --radius-card: 1rem;
+    --radius-panel: 1.25rem;
+    --radius-pill: 999px;
+
     --theme-page: #05070b;
     --theme-surface: #0b111c;
     --theme-surface-raised: #111827;
@@ -252,8 +267,13 @@ textarea::placeholder {
     color: #fff !important;
 }
 
+.cart-btn {
+    background: transparent !important;
+    border: 1px solid var(--theme-border) !important;
+    color: var(--theme-text) !important;
+}
+
 .cart-btn:hover,
-.buy-btn:hover,
 .details-cart:hover,
 .details-buy:hover,
 .checkout-btn:hover,
@@ -269,6 +289,10 @@ textarea::placeholder {
 .pay-now-btn:hover,
 .proceed-payment:hover {
     background: var(--theme-primary-hover) !important;
+}
+
+.cart-btn:hover {
+    background: var(--theme-surface-raised) !important;
 }
 
 .buy-modal,

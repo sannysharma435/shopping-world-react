@@ -252,8 +252,8 @@ function ShoppingAI({ fullPage = false }) {
     );
   };
 
-  const sendMessage = async () => {
-    const text = message.trim();
+  const sendMessage = async (customText) => {
+    const text = (customText !== undefined ? customText : message).trim();
 
     if (!text || loading) {
       return;
@@ -301,6 +301,7 @@ function ShoppingAI({ fullPage = false }) {
     );
 
     let assistantAnswer = "";
+    let responseProducts = [];
 
     try {
       const history = messages.map(
@@ -357,7 +358,7 @@ function ShoppingAI({ fullPage = false }) {
 
         if (parsedEvent.event === "products") {
           if (Array.isArray(parsedEvent.data.products)) {
-            setProducts(parsedEvent.data.products);
+            responseProducts = parsedEvent.data.products;
           }
         } else if (parsedEvent.event === "chunk") {
           if (typeof parsedEvent.data.text === "string") {
@@ -427,6 +428,7 @@ function ShoppingAI({ fullPage = false }) {
 
       setMessages(finalMessages);
       updateCurrentChat(finalMessages, chatId);
+      setProducts(responseProducts);
     } catch (error) {
       if (
         requestIdRef.current === requestId &&
@@ -545,9 +547,7 @@ function ShoppingAI({ fullPage = false }) {
               }`}
               onClick={() => {
                 setActiveMenu("Explore");
-                setMessage(
-                  "Show me popular products"
-                );
+                sendMessage("Show me popular products");
               }}
             >
               <span>⌕</span>
@@ -562,9 +562,7 @@ function ShoppingAI({ fullPage = false }) {
               }`}
               onClick={() => {
                 setActiveMenu("Compare");
-                setMessage(
-                  "Help me compare products"
-                );
+                sendMessage("Help me compare products");
               }}
             >
               <span>⇄</span>
@@ -708,7 +706,7 @@ function ShoppingAI({ fullPage = false }) {
                 </div>
 
                 <span className="ai-eyebrow">
-                  SHOPPING WORLD AI
+                  Shopping World AI
                 </span>
 
                 <h1>
@@ -725,21 +723,55 @@ function ShoppingAI({ fullPage = false }) {
                   with AI.
                 </p>
 
-                <div className="ai-welcome-features">
-                  <div>
-                    <span>⌕</span>
-                    Smart Search
-                  </div>
+                {/* Enhanced Clickable Starter Cards */}
+                <div className="ai-welcome-cards-grid">
+                  <button
+                    type="button"
+                    className="ai-starter-card"
+                    onClick={() => sendMessage("Show me trending smartphones")}
+                  >
+                    <span className="starter-icon">📱</span>
+                    <div>
+                      <strong>Trending Smartphones</strong>
+                      <small>Top specs & best prices</small>
+                    </div>
+                  </button>
 
-                  <div>
-                    <span>⇄</span>
-                    Compare Products
-                  </div>
+                  <button
+                    type="button"
+                    className="ai-starter-card"
+                    onClick={() => sendMessage("Show me stylish sneakers & shoes")}
+                  >
+                    <span className="starter-icon">👟</span>
+                    <div>
+                      <strong>Sneakers & Footwear</strong>
+                      <small>New streetwear arrivals</small>
+                    </div>
+                  </button>
 
-                  <div>
-                    <span>★</span>
-                    Best Recommendations
-                  </div>
+                  <button
+                    type="button"
+                    className="ai-starter-card"
+                    onClick={() => sendMessage("Recommend best budget gifts under ₹1000")}
+                  >
+                    <span className="starter-icon">🎁</span>
+                    <div>
+                      <strong>Gifts Under ₹1,000</strong>
+                      <small>Value for money picks</small>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="ai-starter-card"
+                    onClick={() => sendMessage("Compare smartwatches and wearables")}
+                  >
+                    <span className="starter-icon">⌚</span>
+                    <div>
+                      <strong>Smart Watches</strong>
+                      <small>Fitness & notifications</small>
+                    </div>
+                  </button>
                 </div>
               </div>
             ) : (
@@ -945,9 +977,7 @@ function ShoppingAI({ fullPage = false }) {
 
               <button
                 className="ai-send-button"
-                onClick={
-                  sendMessage
-                }
+                onClick={() => sendMessage()}
                 disabled={
                   !message.trim() ||
                   loading
@@ -1082,9 +1112,7 @@ function ShoppingAI({ fullPage = false }) {
             />
 
             <button
-              onClick={
-                sendMessage
-              }
+              onClick={() => sendMessage()}
               disabled={
                 !message.trim() ||
                 loading

@@ -1,4 +1,17 @@
 .shopping-ai-page {
+  --ai-type-caption: 12px;
+  --ai-type-body: 14px;
+  --ai-type-control-icon: 16px;
+  --ai-type-brand-icon: 20px;
+  --ai-type-illustration: 32px;
+  --ai-type-display: clamp(32px, 4vw, 56px);
+  --ai-radius-small: 8px;
+  --ai-radius-control: 12px;
+  --ai-radius-card: 16px;
+  --ai-radius-round: 50%;
+  --ai-text-muted: #9aa8bc;
+  --ai-text-subtle: #8290a6;
+  --ai-text-accent: #a58aff;
   width: 100%;
   height: 100vh;
   min-height: 100vh;
@@ -100,7 +113,7 @@
 }
 
 .ai-sidebar-section {
-  margin-top: 30px;
+  margin-top: 24px;
 }
 
 .ai-sidebar-label {
@@ -118,7 +131,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  border: none;
+  border: 1px solid transparent;
   border-radius: 10px;
   background: transparent;
   color: #8d9ab0;
@@ -140,6 +153,7 @@
 .ai-sidebar-item:hover {
   background: rgba(255, 255, 255, 0.045);
   color: white;
+  border-color: rgba(148, 163, 184, 0.14);
 }
 
 .ai-sidebar-item.active {
@@ -159,6 +173,10 @@
 
 .ai-sidebar-bottom {
   margin-top: auto;
+  flex-shrink: 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(8, 13, 24, 0.98);
 }
 
 .ai-status-card {
@@ -194,15 +212,16 @@
 
 .ai-back-store {
   width: 100%;
-  height: 38px;
-  border: none;
+  min-height: 44px;
+  border: 1px solid transparent;
   border-radius: 9px;
   background: transparent;
   color: #65738c;
   text-align: left;
   padding: 0 12px;
   cursor: pointer;
-  font-size: 10px;
+  font-size: 12px;
+  transition: 0.2s ease;
 }
 
 .ai-back-store:hover {
@@ -300,6 +319,8 @@
 .ai-chat-area {
   flex: 1;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
   padding: 30px 30px 170px;
 }
@@ -387,18 +408,6 @@
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 32px;
-}
-
-.ai-welcome-features div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border: 1px solid rgba(148, 163, 184, 0.11);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.025);
-  color: #748198;
-  font-size: 10px;
 }
 
 .ai-welcome-features span {
@@ -1105,11 +1114,14 @@
   }
 }
  .ai-history-section {
-  margin-top: 28px;
-  min-height: 0;
-  flex: 1;
-  overflow: hidden;
-}
+   flex: 1;
+   display: flex;
+   flex-direction: column;
+   min-height: 0;
+   margin-top: 24px;
+   margin-bottom: 8px;
+   overflow: hidden;
+ }
 
 .ai-history-header {
   display: flex;
@@ -1122,20 +1134,27 @@
 }
 
 .ai-clear-history {
-  border: none;
-  background: transparent;
-  color: #58657c;
+  min-width: 52px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #9aa8bc;
   cursor: pointer;
-  font-size: 9px;
-  padding: 2px 6px;
+  font-size: 12px;
+  transition: 0.2s ease;
 }
 
 .ai-clear-history:hover {
   color: #a58aff;
+  border-color: rgba(165, 138, 255, 0.4);
+  background: rgba(124, 92, 255, 0.1);
 }
 
 .ai-history-list {
-  height: calc(100% - 25px);
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding-right: 3px;
 }
@@ -1235,6 +1254,209 @@
   color: #424e63;
   font-size: 8px;
 }
+
+.shopping-ai-page .ai-welcome {
+  margin: auto;
+}
+
+.shopping-ai-page .ai-welcome-features button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: var(--ai-radius-control);
+  background: rgba(17, 27, 44, 0.72);
+  color: #cbd5e1;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--ai-type-body);
+  transition: 0.2s ease;
+}
+
+.shopping-ai-page .ai-welcome-features button:hover {
+  border-color: rgba(165, 138, 255, 0.5);
+  background: rgba(91, 70, 190, 0.2);
+  color: white;
+}
+
+.shopping-ai-page .ai-welcome-features button:focus-visible,
+.shopping-ai-page .ai-clear-history:focus-visible,
+.shopping-ai-page .ai-back-store:focus-visible,
+.shopping-ai-page .ai-sidebar-item:focus-visible {
+  outline: 3px solid rgba(165, 138, 255, 0.75);
+  outline-offset: 2px;
+}
+
+.shopping-ai-page .ai-sidebar-bottom {
+  padding-bottom: 2px;
+}
+
+.shopping-ai-page .ai-disclaimer {
+  color: var(--ai-text-muted);
+  font-size: var(--ai-type-caption);
+  line-height: 1.5;
+}
+
+.shopping-ai-page .ai-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.shopping-ai-page .ai-sidebar-brand span,
+.shopping-ai-page .ai-sidebar-label,
+.shopping-ai-page .ai-status-card small,
+.shopping-ai-page .ai-header-title span,
+.shopping-ai-page .ai-welcome > p,
+.shopping-ai-page .ai-products-heading small,
+.shopping-ai-page .ai-product-category,
+.shopping-ai-page .ai-product-meta span,
+.shopping-ai-page .ai-message-bubble,
+.shopping-ai-page .ai-sidebar-item,
+.shopping-ai-page .ai-back-store,
+.shopping-ai-page .ai-clear-history {
+  color: var(--ai-text-muted);
+}
+
+.shopping-ai-page .ai-sidebar-item:hover,
+.shopping-ai-page .ai-sidebar-item.active,
+.shopping-ai-page .ai-message-bubble,
+.shopping-ai-page .ai-product-info h4 {
+  color: #e8edf5;
+}
+
+.shopping-ai-page .ai-sidebar-label,
+.shopping-ai-page .ai-status-card small,
+.shopping-ai-page .ai-header-title span,
+.shopping-ai-page .ai-products-heading small,
+.shopping-ai-page .ai-product-category,
+.shopping-ai-page .history-content small,
+.shopping-ai-page .ai-empty-history p,
+.shopping-ai-page .ai-empty-history small {
+  color: var(--ai-text-muted);
+}
+
+.shopping-ai-page .ai-sidebar-item span,
+.shopping-ai-page .history-content strong {
+  color: var(--ai-text-subtle);
+}
+
+.shopping-ai-page .ai-sidebar-item.active span,
+.shopping-ai-page .ai-welcome-features span,
+.shopping-ai-page .ai-input-sparkle,
+.shopping-ai-page .ai-clear-history:hover {
+  color: var(--ai-text-accent);
+}
+
+.shopping-ai-page .ai-brand-icon,
+.shopping-ai-page .ai-new-chat,
+.shopping-ai-page .ai-sidebar-item,
+.shopping-ai-page .ai-back-store,
+.shopping-ai-page .ai-header-icon,
+.shopping-ai-page .ai-header-actions button,
+.shopping-ai-page .ai-welcome-orb,
+.shopping-ai-page .ai-welcome-orb div,
+.shopping-ai-page .ai-welcome-features button,
+.shopping-ai-page .ai-message-avatar,
+.shopping-ai-page .ai-message-bubble,
+.shopping-ai-page .ai-product-card,
+.shopping-ai-page .ai-product-actions button,
+.shopping-ai-page .ai-suggestion-row button,
+.shopping-ai-page .ai-input-wrapper,
+.shopping-ai-page .ai-send-button,
+.shopping-ai-page .ai-status-card,
+.shopping-ai-page .ai-history-item,
+.shopping-ai-page .history-icon {
+  border-radius: var(--ai-radius-control);
+}
+
+.shopping-ai-page .ai-product-card,
+.shopping-ai-page .ai-message-bubble {
+  border-radius: var(--ai-radius-card);
+}
+
+.shopping-ai-page .status-dot,
+.shopping-ai-page .ai-message-bubble.typing span {
+  border-radius: var(--ai-radius-round);
+}
+
+.shopping-ai-page .ai-sidebar-brand strong,
+.shopping-ai-page .ai-sidebar-item,
+.shopping-ai-page .ai-header-title h2,
+.shopping-ai-page .ai-welcome > p,
+.shopping-ai-page .ai-message-bubble,
+.shopping-ai-page .ai-products-heading h3,
+.shopping-ai-page .ai-product-info h4,
+.shopping-ai-page .ai-product-meta strong,
+.shopping-ai-page .ai-product-actions button,
+.shopping-ai-page .ai-suggestion-row button,
+.shopping-ai-page .ai-input-wrapper textarea,
+.shopping-ai-page .ai-send-button,
+.shopping-ai-page .ai-clear-history,
+.shopping-ai-page .ai-back-store,
+.shopping-ai-page .history-content strong {
+  font-size: var(--ai-type-body);
+}
+
+.shopping-ai-page .ai-sidebar-label,
+.shopping-ai-page .ai-sidebar-brand span,
+.shopping-ai-page .ai-status-card small,
+.shopping-ai-page .ai-header-title span,
+.shopping-ai-page .ai-eyebrow,
+.shopping-ai-page .ai-products-heading span,
+.shopping-ai-page .ai-products-heading small,
+.shopping-ai-page .ai-product-category,
+.shopping-ai-page .ai-product-meta span,
+.shopping-ai-page .ai-disclaimer,
+.shopping-ai-page .ai-clear-history,
+.shopping-ai-page .history-content small,
+.shopping-ai-page .ai-empty-history p,
+.shopping-ai-page .ai-empty-history small {
+  font-size: var(--ai-type-caption);
+}
+
+.shopping-ai-page .ai-status-card strong,
+.shopping-ai-page .ai-history-item,
+.shopping-ai-page .history-icon {
+  font-size: var(--ai-type-body);
+}
+
+.shopping-ai-page .ai-welcome h1 {
+  font-size: var(--ai-type-display);
+}
+
+.shopping-ai-page .ai-welcome-orb div,
+.shopping-ai-page .ai-product-image div {
+  font-size: var(--ai-type-illustration);
+}
+
+.shopping-ai-page .ai-brand-icon,
+.shopping-ai-page .ai-new-chat span {
+  font-size: var(--ai-type-brand-icon);
+}
+
+.shopping-ai-page .ai-empty-history span,
+.shopping-ai-page .ai-header-actions button,
+.shopping-ai-page .ai-message-avatar,
+.shopping-ai-page .ai-welcome-features span,
+.shopping-ai-page .ai-input-sparkle,
+.shopping-ai-page .ai-send-button {
+  font-size: var(--ai-type-control-icon);
+}
+
+.shopping-ai-page .ai-header-actions button,
+.shopping-ai-page .ai-new-chat,
+.shopping-ai-page .ai-send-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (max-width: 700px) {
+  .shopping-ai-page .ai-welcome {
+    margin: auto;
+  }
+}
 .shopping-ai-popup {
   position: fixed !important;
   top: auto !important;
@@ -1269,4 +1491,64 @@
 .ai-input-wrapper textarea {
   outline: none;
   box-shadow: none;
+}
+.ai-welcome-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: min(640px, 100%);
+    margin: 32px auto 0;
+}
+
+.ai-starter-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    color: #f8fafc;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.25s ease;
+}
+
+.ai-starter-card:hover {
+    background: rgba(37, 99, 235, 0.12);
+    border-color: rgba(128, 96, 255, 0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.starter-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(128, 92, 255, 0.15);
+    font-size: 20px;
+}
+
+.ai-starter-card strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 2px;
+}
+
+.ai-starter-card small {
+    display: block;
+    font-size: 11px;
+    color: #8290a6;
+}
+
+@media (max-width: 650px) {
+    .ai-welcome-cards-grid {
+        grid-template-columns: 1fr;
+    }
 }

@@ -1,0 +1,200 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    background: #05070b !important;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    background: #05070b !important;
+    color: #f8fafc;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+    background: #05070b !important;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    transition: all 0.25s ease;
+}
+
+input,
+textarea {
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+::selection {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #05070b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #172554;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
+}
+
+.home-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.shop-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.categories-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.contact-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.login-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.signup-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.profile-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.forgot-password-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.cart-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.wishlist-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.product-details-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.admin-login-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.admin-orders-page {
+    min-height: 100vh;
+    background: #05070b !important;
+}
+
+.products {
+    background: #05070b !important;
+}
+
+.trending-products {
+    background: #05070b !important;
+}
+
+.home-categories {
+    background: #05070b !important;
+}
+
+.why-shopping-world {
+    background: #05070b !important;
+}
+
+.shop-page > *,
+.categories-page > *,
+.contact-page > *,
+.login-page > *,
+.signup-page > *,
+.profile-page > *,
+.forgot-password-page > *,
+.cart-page > *,
+.wishlist-page > *,
+.product-details-page > *,
+.admin-login-page > *,
+.admin-orders-page > * {
+    background-color: transparent;
+}
+
+@media (max-width: 900px) {
+    body {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 14px;
+    }
+
+    button {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    input,
+    textarea,
+    button {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    body {
+        font-size: 13px;
+    }
+}

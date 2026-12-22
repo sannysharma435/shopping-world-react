@@ -8,7 +8,7 @@ html {
     scroll-behavior: smooth;
     width: 100%;
     min-height: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     background: #05070b !important;
 }
 
@@ -19,14 +19,14 @@ body {
     background: #05070b !important;
     color: #f8fafc;
     font-family: Arial, Helvetica, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 #root {
     width: 100%;
     min-height: 100vh;
     background: #05070b !important;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 img {

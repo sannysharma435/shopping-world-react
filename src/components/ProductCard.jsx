@@ -329,6 +329,12 @@ function ProductCard({ image, name, price, rating }) {
               isWishlisted ? "active" : ""
             }`}
             onClick={toggleWishlist}
+            aria-label={
+              isWishlisted
+                ? `Remove ${name} from wishlist`
+                : `Add ${name} to wishlist`
+            }
+            aria-pressed={isWishlisted}
           >
             {isWishlisted ? "♥" : "♡"}
           </button>

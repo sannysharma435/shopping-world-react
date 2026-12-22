@@ -1,0 +1,90 @@
+.hero-left h1,
+.home-section-heading h2,
+.products > h2,
+.sale-content h2,
+.why-shopping-world h2,
+.shop-heading h1,
+.categories-page h1,
+.cart-header h1,
+.wishlist-header h1,
+.orders-page-header h1,
+.details-info h1,
+.contact-box h1,
+.login-box h1,
+.signup-box h1,
+.forgot-box h1,
+.profile-box h1 {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.home-categories .category-info h3,
+.product-info h3 {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.product-info h2 {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 800;
+}
+
+.home-categories {
+    padding-block: clamp(64px, 7vw, 96px);
+}
+
+.home-categories .category-grid,
+.why-grid,
+.product-grid,
+.shop-grid,
+.wishlist-grid,
+.recently-viewed-grid {
+    gap: clamp(16px, 2vw, 24px);
+}
+
+.home-categories .category-card {
+    min-height: 240px;
+    padding: clamp(22px, 2.4vw, 28px);
+    border-radius: 20px;
+}
+
+.why-shopping-world {
+    padding-block: clamp(64px, 7vw, 96px);
+}
+
+.why-card {
+    min-height: 220px;
+    padding: clamp(24px, 2.5vw, 32px);
+}
+
+.trending-products {
+    padding-block: clamp(64px, 7vw, 96px);
+}
+
+.trending-products .products {
+    width: min(92%, 1360px);
+    margin-block: 0;
+    padding-inline: 0;
+}
+
+.product-card {
+    max-width: none;
+    min-height: 100%;
+    border-radius: 20px;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.image-box {
+    height: clamp(210px, 20vw, 260px);
+    padding: 16px;
+}
+
+.product-card img,
+.wishlist-image img,
+.recently-viewed-card img {
+    object-fit: contain;
+}

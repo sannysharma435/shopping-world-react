@@ -18,11 +18,11 @@ function Home({ search = "" }) {
         <div className="home-section-heading">
 
           <span>
-            EXPLORE COLLECTION
+            Explore collection
           </span>
 
           <h2>
-            Shop by Category
+            Shop by category
           </h2>
 
           <p>
@@ -70,10 +70,6 @@ function Home({ search = "" }) {
                     {category.description}
                   </p>
 
-                  <span>
-                    {category.tag}
-                  </span>
-
                 </div>
 
                 <div className="category-explore">
@@ -103,11 +99,11 @@ function Home({ search = "" }) {
         <div className="sale-content">
 
           <span className="sale-small">
-            LIMITED TIME OFFER
+            Limited time offer
           </span>
 
           <h2>
-            Mega Sale
+            Mega sale
           </h2>
 
           <p>
@@ -118,7 +114,7 @@ function Home({ search = "" }) {
           <div className="sale-discount">
             Get up to
             <strong>50%</strong>
-            OFF
+            off
           </div>
 
           <Link
@@ -141,11 +137,11 @@ function Home({ search = "" }) {
         <div className="home-section-heading">
 
           <span>
-            WHY SHOPPING WORLD
+            Why shopping world
           </span>
 
           <h2>
-            Shopping Made Better
+            Shopping made better
           </h2>
 
           <p>
@@ -234,11 +230,11 @@ function Home({ search = "" }) {
         <div className="home-section-heading">
 
           <span>
-            TRENDING NOW
+            Trending now
           </span>
 
           <h2>
-            Popular Products
+            Popular products
           </h2>
 
           <p>
@@ -279,11 +275,11 @@ function Home({ search = "" }) {
         <div className="newsletter-content">
 
           <span>
-            STAY UPDATED
+            Stay updated
           </span>
 
           <h2>
-            Get the Latest Offers
+            Get the latest offers
           </h2>
 
           <p>
