@@ -824,33 +824,24 @@
     .navbar.mobile-open > .right > .wishlist-nav-btn { grid-column: 2; }
     .navbar.mobile-open > .right > .cart-nav-btn { grid-column: 3; }
 }
-/* ===== Search bar ek hi line mein ===== */
+/* ===== Search sirf icon ===== */
 @media (max-width: 600px) {
     .navbar {
-        grid-template-columns: auto minmax(0, 1fr) auto auto auto;
-        min-height: 0;
-    }
-
-    /* Logo: sirf icon */
-    .navbar > .logo {
-        grid-area: 1 / 1;
-        font-size: 0;
-        gap: 0;
-        padding: 3px;
+        grid-template-columns: minmax(0, 1fr) auto auto auto auto;
+        column-gap: 4px;
     }
 
     .navbar > .right > .search-box {
         grid-area: 1 / 2;
-        position: static;
+        width: 36px;
+        min-width: 0;
     }
 
     .navbar > .right > .wishlist-nav-btn { grid-area: 1 / 3; }
     .navbar > .right > .cart-nav-btn { grid-area: 1 / 4; }
     .navbar > .mobile-menu-toggle { grid-area: 1 / 5; }
-
     .navbar.mobile-open > .right > .wishlist-nav-btn { grid-column: 3; }
     .navbar.mobile-open > .right > .cart-nav-btn { grid-column: 4; }
-    .navbar.mobile-open > .menu { grid-row: 2; }
 
     .wishlist-nav-btn,
     .cart-nav-btn,
@@ -858,19 +849,50 @@
         width: 36px !important;
     }
 
-    .search-controls {
-        height: 38px;
-        padding: 0 3px 0 10px;
+    /* Band search: sirf icon */
+    .search-box .search-controls {
+        position: relative;
+        height: 40px;
+        padding: 0;
+        justify-content: center;
+        background: transparent !important;
+        border-color: transparent !important;
     }
 
-    .search-controls input {
-        min-width: 0;
-        text-overflow: ellipsis;
+    .search-box .search-controls input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        z-index: 2;
     }
 
-    /* Suggestions poori width mein */
-    .suggestions {
-        left: 12px;
-        width: calc(100% - 24px);
+    .navbar .search-box .search-submit {
+        background: transparent !important;
+        color: #f8fafc !important;
+    }
+
+    [data-theme="light"] .navbar .search-box .search-submit {
+        color: #0f172a !important;
+    }
+
+    .navbar .search-submit svg { width: 20px; height: 20px; }
+
+    /* Khula search: poori width */
+    .navbar > .right > .search-box:focus-within,
+    .navbar > .right > .search-box:has(.suggestions) {
+        grid-area: 2 / 1 / 3 / -1;
+        width: 100%;
+    }
+
+    .search-box:focus-within .search-controls,
+    .search-box:has(.suggestions) .search-controls {
+        padding: 0 4px 0 14px;
+        border-color: #3b82f6 !important;
+    }
+
+    .search-box:focus-within .search-controls input,
+    .search-box:has(.suggestions) .search-controls input {
+        position: static;
+        opacity: 1;
     }
 }
