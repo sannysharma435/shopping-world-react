@@ -824,3 +824,53 @@
     .navbar.mobile-open > .right > .wishlist-nav-btn { grid-column: 2; }
     .navbar.mobile-open > .right > .cart-nav-btn { grid-column: 3; }
 }
+/* ===== Search bar ek hi line mein ===== */
+@media (max-width: 600px) {
+    .navbar {
+        grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+        min-height: 0;
+    }
+
+    /* Logo: sirf icon */
+    .navbar > .logo {
+        grid-area: 1 / 1;
+        font-size: 0;
+        gap: 0;
+        padding: 3px;
+    }
+
+    .navbar > .right > .search-box {
+        grid-area: 1 / 2;
+        position: static;
+    }
+
+    .navbar > .right > .wishlist-nav-btn { grid-area: 1 / 3; }
+    .navbar > .right > .cart-nav-btn { grid-area: 1 / 4; }
+    .navbar > .mobile-menu-toggle { grid-area: 1 / 5; }
+
+    .navbar.mobile-open > .right > .wishlist-nav-btn { grid-column: 3; }
+    .navbar.mobile-open > .right > .cart-nav-btn { grid-column: 4; }
+    .navbar.mobile-open > .menu { grid-row: 2; }
+
+    .wishlist-nav-btn,
+    .cart-nav-btn,
+    .mobile-menu-toggle {
+        width: 36px !important;
+    }
+
+    .search-controls {
+        height: 38px;
+        padding: 0 3px 0 10px;
+    }
+
+    .search-controls input {
+        min-width: 0;
+        text-overflow: ellipsis;
+    }
+
+    /* Suggestions poori width mein */
+    .suggestions {
+        left: 12px;
+        width: calc(100% - 24px);
+    }
+}
