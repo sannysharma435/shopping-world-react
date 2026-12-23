@@ -111,6 +111,17 @@
     color: #60a5fa !important;
 }
 
+.menu > li > a svg {
+    width: 15px;
+    height: 15px;
+    margin-right: 7px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 /* Categories Dropdown Button */
 .category-dropdown-toggle {
     min-height: 40px;
@@ -312,8 +323,8 @@
 /* Pill Search Bar */
 .search-box {
     position: relative;
-    flex: 0 1 340px;
-    min-width: 200px;
+    flex: 0 1 240px;
+    min-width: 160px;
 }
 
 .search-controls {
@@ -583,9 +594,84 @@
     .account-copy small {
         display: none;
     }
+}
+
+@media (min-width: 1181px) and (max-width: 1440px) {
+    .navbar {
+        gap: clamp(8px, 1vw, 14px);
+        padding-right: clamp(16px, 2.5vw, 36px);
+        padding-left: clamp(16px, 2.5vw, 36px);
+    }
+
+    .menu {
+        gap: clamp(4px, 0.5vw, 7px);
+    }
+
+    .menu > li > a {
+        padding-right: 8px;
+        padding-left: 8px;
+        font-size: 12px;
+    }
+
+    .category-dropdown-toggle {
+        gap: 6px;
+        padding-right: 8px;
+        padding-left: 8px;
+        font-size: 12px;
+    }
+}
+
+@media (min-width: 961px) and (max-width: 1180px) {
+    .navbar {
+        gap: 8px;
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .logo {
+        gap: 7px;
+        padding-right: 9px;
+        font-size: 17px;
+    }
+
+    .logo::before {
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
+    }
+
+    .menu {
+        gap: 0;
+    }
+
+    .menu > li > a {
+        padding-right: 7px;
+        padding-left: 7px;
+        font-size: 12px;
+    }
+
+    .category-dropdown-toggle {
+        gap: 5px;
+        padding-right: 7px;
+        padding-left: 7px;
+        font-size: 11px;
+    }
+
+    .right {
+        gap: 6px;
+    }
+
     .search-box {
-        flex: 0 1 240px;
-        min-width: 160px;
+        flex-basis: 220px;
+    }
+
+    .wishlist-nav-btn,
+    .cart-nav-btn,
+    .profile-btn,
+    .login-nav-link {
+        gap: 5px;
+        padding-right: 7px;
+        padding-left: 7px;
     }
 }
 

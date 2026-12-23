@@ -366,6 +366,21 @@ function Navbar({ search = "", setSearch, user, theme, setTheme }) {
           </Link>
         </li>
 
+        <li>
+          <Link
+            to="/my-orders"
+            className={location.pathname === "/my-orders" ? "active-nav-link" : ""}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 8h14l1 12H4L5 8Z" />
+              <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+              <path d="M9 13h6" />
+            </svg>
+            My Orders
+          </Link>
+        </li>
+
         <li
           className={`categories-menu${categoriesOpen ? " is-open" : ""}`}
           ref={categoriesRef}

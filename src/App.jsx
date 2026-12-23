@@ -145,12 +145,13 @@ function AppContent({
         />
 
         <Route
+          path="/my-orders"
+          element={<ProtectedRoute user={user}><Orders /></ProtectedRoute>}
+        />
+
+        <Route
           path="/orders"
-          element={
-            <ProtectedRoute user={user}>
-              <Orders />
-            </ProtectedRoute>
-          }
+          element={<Navigate to="/my-orders" replace />}
         />
 
         <Route

@@ -186,6 +186,7 @@ function Cart() {
         <BuyNowModal
           product={cartBundleProduct}
           onClose={() => setShowCheckoutModal(false)}
+          onOrderSuccess={() => updateCart([])}
         />
       )}
 

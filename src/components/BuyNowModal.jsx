@@ -3,7 +3,7 @@ import { useState } from "react";
 import PaymentModal from "./PaymentModal";
 import DeliveryDetails from "./DeliveryDetails";
 
-function BuyNowModal({ product, onClose }) {
+function BuyNowModal({ product, onClose, onOrderSuccess }) {
   const [quantity, setQuantity] = useState(1);
   const [showDelivery, setShowDelivery] = useState(false);
   const [showPayment, setShowPayment] = useState(false);
@@ -190,6 +190,7 @@ function BuyNowModal({ product, onClose }) {
           total={total}
           deliveryDetails={deliveryDetails}
           onClose={closePayment}
+          onOrderSuccess={onOrderSuccess}
         />
       )}
     </>

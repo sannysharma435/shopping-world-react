@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./PaymentModal.css";
 import Toast from "./Toast";
 import OrderConfirmation from "./OrderConfirmation";
+import { saveUserOrder } from "../services/orderService";
 
 const API_URL = "https://shopping-world-react.onrender.com";
 
@@ -10,7 +11,8 @@ function PaymentModal({
   quantity,
   total,
   deliveryDetails,
-  onClose
+  onClose,
+  onOrderSuccess
 }) {
   const [method, setMethod] = useState("upi");
   const [showQR, setShowQR] = useState(false);
@@ -141,8 +143,23 @@ function PaymentModal({
         payment:
           result.order.payment,
 
-        total: Number(total)
+        total: Number(total),
+        createdAt: new Date().toISOString()
       };
+
+      const currentUser = JSON.parse(
+        localStorage.getItem("shoppingWorldUser") || "null"
+      );
+      try {
+        saveUserOrder(currentUser, createdOrder);
+        onOrderSuccess?.();
+      } catch (storageError) {
+        console.error("Failed to save order history:", storageError);
+        showToast(
+          "Order placed, but its local history could not be saved. Your cart was kept.",
+          "warning"
+        );
+      }
 
       setOrder(createdOrder);
 

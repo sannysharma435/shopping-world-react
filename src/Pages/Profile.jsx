@@ -60,7 +60,7 @@ function Profile({ user, setUser }) {
 
           <button
             className="edit-profile"
-            onClick={() => navigate("/orders")}
+            onClick={() => navigate("/my-orders")}
           >
             📦 My Orders
           </button>
