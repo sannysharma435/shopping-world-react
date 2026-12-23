@@ -689,3 +689,61 @@
         width: 100%;
     }
 }
+
+/* ===== Phone fixes ===== */
+@media (max-width: 960px) {
+    .navbar.mobile-open {
+        max-height: 100vh;
+        max-height: 100dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        align-content: start;
+    }
+
+    .search-controls input,
+    .theme-switcher select {
+        font-size: 16px !important;
+    }
+
+    .mobile-menu-toggle span {
+        display: block;
+    }
+
+    .navbar.mobile-open .mobile-menu-toggle span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .navbar.mobile-open .mobile-menu-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+    .navbar.mobile-open .mobile-menu-toggle span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        min-height: 62px;
+        padding: 9px 12px;
+    }
+
+    .logo {
+        justify-self: start;
+        font-size: 17px;
+        gap: 8px;
+        padding: 5px 10px 5px 5px;
+    }
+
+    .logo::before {
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
+    }
+
+    .dropdown-header h3 {
+        font-size: 16px;
+    }
+
+    .dropdown-category-info span {
+        white-space: normal;
+    }
+}
