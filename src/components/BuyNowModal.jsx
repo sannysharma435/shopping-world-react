@@ -2,6 +2,7 @@ import "./BuyNowModal.css";
 import { useState } from "react";
 import PaymentModal from "./PaymentModal";
 import DeliveryDetails from "./DeliveryDetails";
+import ModalPortal from "./ModalPortal";
 
 function BuyNowModal({ product, onClose, onOrderSuccess }) {
   const [quantity, setQuantity] = useState(1);
@@ -52,6 +53,7 @@ function BuyNowModal({ product, onClose, onOrderSuccess }) {
   };
 
   return (
+    <ModalPortal>
     <>
       {!showDelivery && !showPayment && (
         <div className="buy-modal-overlay">
@@ -194,6 +196,7 @@ function BuyNowModal({ product, onClose, onOrderSuccess }) {
         />
       )}
     </>
+    </ModalPortal>
   );
 }
 

@@ -1,4 +1,5 @@
 import "./OrderConfirmation.css";
+import ModalPortal from "./ModalPortal";
 
 function OrderConfirmation({ order, onClose }) {
   const formatDate = (date) => {
@@ -23,6 +24,7 @@ function OrderConfirmation({ order, onClose }) {
       : "Card";
 
   return (
+    <ModalPortal>
     <div className="confirmation-overlay">
 
       <div className="confirmation-modal">
@@ -254,6 +256,7 @@ function OrderConfirmation({ order, onClose }) {
       </div>
 
     </div>
+    </ModalPortal>
   );
 }
 

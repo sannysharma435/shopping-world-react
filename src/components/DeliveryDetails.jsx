@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./DeliveryDetails.css";
+import ModalPortal from "./ModalPortal";
 
 function DeliveryDetails({
   product,
@@ -83,6 +84,7 @@ function DeliveryDetails({
   };
 
   return (
+    <ModalPortal>
     <div className="delivery-overlay">
       <div className="delivery-modal">
 
@@ -305,6 +307,7 @@ function DeliveryDetails({
 
       </div>
     </div>
+    </ModalPortal>
   );
 }
 

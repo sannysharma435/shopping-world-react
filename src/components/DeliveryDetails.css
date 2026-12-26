@@ -7,8 +7,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
-    z-index: 3000;
+    padding: 16px 20px;
+    z-index: 20000;
     overflow-y: auto;
 }
 
@@ -16,7 +16,8 @@
     position: relative;
     width: 100%;
     max-width: 720px;
-    max-height: 92vh;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
     overflow-y: auto;
     background: #05070b;
     border: 1px solid rgba(37, 99, 235, 0.25);
@@ -28,9 +29,10 @@
 }
 
 .delivery-close {
-    position: absolute;
-    top: 18px;
-    right: 18px;
+    position: sticky;
+    top: 0;
+    float: right;
+    margin-bottom: -36px;
     width: 36px;
     height: 36px;
     border: 1px solid rgba(255, 255, 255, 0.08);

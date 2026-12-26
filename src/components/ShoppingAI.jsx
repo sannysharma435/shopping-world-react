@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./ShoppingAI.css";
+import { readCart, saveCart } from "../services/cartService";
 
 const AI_API_URL =
   "https://shopping-world-react.onrender.com/api/ai/chat";
@@ -208,11 +209,7 @@ function ShoppingAI({ fullPage = false }) {
   };
 
   const addToCart = (product) => {
-    const existingCart = JSON.parse(
-      localStorage.getItem(
-        "shoppingWorldCart"
-      ) || "[]"
-    );
+    const existingCart = readCart();
 
     const existingIndex =
       existingCart.findIndex(
@@ -223,8 +220,7 @@ function ShoppingAI({ fullPage = false }) {
 
     if (existingIndex >= 0) {
       existingCart[existingIndex].quantity =
-        (existingCart[existingIndex].quantity ||
-          1) + 1;
+        Number(existingCart[existingIndex].quantity) + 1;
     } else {
       existingCart.push({
         ...product,
@@ -232,10 +228,7 @@ function ShoppingAI({ fullPage = false }) {
       });
     }
 
-    localStorage.setItem(
-      "shoppingWorldCart",
-      JSON.stringify(existingCart)
-    );
+    saveCart(existingCart);
 
     window.dispatchEvent(
       new Event(

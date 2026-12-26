@@ -3,6 +3,7 @@ import "./PaymentModal.css";
 import Toast from "./Toast";
 import OrderConfirmation from "./OrderConfirmation";
 import { saveUserOrder } from "../services/orderService";
+import ModalPortal from "./ModalPortal";
 
 const API_URL = "https://shopping-world-react.onrender.com";
 
@@ -213,6 +214,7 @@ function PaymentModal({
   }
 
   return (
+    <ModalPortal>
     <>
       <Toast
         show={toast.show}
@@ -626,6 +628,7 @@ function PaymentModal({
         </div>
       </div>
     </>
+    </ModalPortal>
   );
 }
 

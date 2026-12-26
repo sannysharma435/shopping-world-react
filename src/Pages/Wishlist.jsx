@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Wishlist.css";
 import Toast from "../components/Toast";
+import { readCart, saveCart } from "../services/cartService";
 
 function Wishlist() {
   const navigate = useNavigate();
@@ -68,17 +69,14 @@ function Wishlist() {
   };
 
   const addToCart = (product) => {
-    const cart =
-      JSON.parse(
-        localStorage.getItem("shoppingWorldCart")
-      ) || [];
+    const cart = readCart();
 
     const existingProduct = cart.find(
       (item) => item.name === product.name
     );
 
     if (existingProduct) {
-      existingProduct.quantity += 1;
+      existingProduct.quantity = Number(existingProduct.quantity) + 1;
     } else {
       cart.push({
         image: product.image,
@@ -89,10 +87,7 @@ function Wishlist() {
       });
     }
 
-    localStorage.setItem(
-      "shoppingWorldCart",
-      JSON.stringify(cart)
-    );
+    saveCart(cart);
 
     window.dispatchEvent(
       new Event("cartUpdated")

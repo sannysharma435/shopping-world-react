@@ -3,6 +3,12 @@ import { useNavigate } from "react-router-dom";
 import "./Cart.css";
 import Toast from "../components/Toast";
 import BuyNowModal from "../components/BuyNowModal";
+import {
+  getCartItemCount,
+  normalizeCart,
+  readCart,
+  saveCart
+} from "../services/cartService";
 
 const API_URL = import.meta.env.VITE_API_URL || "https://shopping-world-react.onrender.com";
 
@@ -31,15 +37,16 @@ function Cart() {
           const res = await fetch(`${API_URL}/api/cart/${currentUser.id}`);
           const data = await res.json();
           if (res.ok && Array.isArray(data.cart)) {
-            setCart(data.cart);
-            localStorage.setItem("shoppingWorldCart", JSON.stringify(data.cart));
+            const serverCart = normalizeCart(data.cart);
+            setCart(serverCart);
+            saveCart(serverCart);
             return;
           }
         } catch (err) {
           console.error("Failed to fetch server cart, falling back to local:", err);
         }
       }
-      const savedCart = JSON.parse(localStorage.getItem("shoppingWorldCart")) || [];
+      const savedCart = readCart();
       setCart(savedCart);
     };
 
@@ -63,7 +70,6 @@ function Cart() {
   };
 
   const syncCartWithServer = async (updatedCart) => {
-    localStorage.setItem("shoppingWorldCart", JSON.stringify(updatedCart));
     window.dispatchEvent(new Event("cartUpdated"));
 
     if (currentUser && currentUser.id) {
@@ -83,13 +89,14 @@ function Cart() {
   };
 
   const updateCart = (updatedCart) => {
-    setCart(updatedCart);
-    syncCartWithServer(updatedCart);
+    const normalizedCart = saveCart(updatedCart);
+    setCart(normalizedCart);
+    syncCartWithServer(normalizedCart);
   };
 
   const increaseQuantity = (index) => {
     const updatedCart = [...cart];
-    updatedCart[index].quantity += 1;
+    updatedCart[index].quantity = Number(updatedCart[index].quantity) + 1;
     updateCart(updatedCart);
     showToast(`${updatedCart[index].name} quantity increased`, "success");
   };
@@ -159,7 +166,7 @@ function Cart() {
   };
 
   const subtotal = cart.reduce(
-    (total, item) => total + getPrice(item.price) * item.quantity,
+    (total, item) => total + getPrice(item.price) * Number(item.quantity),
     0
   );
 
@@ -168,7 +175,7 @@ function Cart() {
   const total = subtotal + delivery - discount;
 
   const cartBundleProduct = {
-    name: `Cart Order (${cart.reduce((s, i) => s + i.quantity, 0)} items)`,
+    name: `Cart Order (${getCartItemCount(cart)} items)`,
     image: cart[0]?.image || "",
     price: total,
     rating: 5.0

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import "./ProductCard.css";
 import Toast from "./Toast";
 import BuyNowModal from "./BuyNowModal";
+import { readCart, saveCart } from "../services/cartService";
 
 function ProductCard({ image, name, price, rating }) {
   const navigate = useNavigate();
@@ -163,17 +164,14 @@ function ProductCard({ image, name, price, rating }) {
       return;
     }
 
-    const cart =
-      JSON.parse(
-        localStorage.getItem("shoppingWorldCart")
-      ) || [];
+    const cart = readCart();
 
     const existingProduct = cart.find(
       (item) => item.name === name
     );
 
     if (existingProduct) {
-      existingProduct.quantity += 1;
+      existingProduct.quantity = Number(existingProduct.quantity) + 1;
     } else {
       cart.push({
         image,
@@ -184,10 +182,7 @@ function ProductCard({ image, name, price, rating }) {
       });
     }
 
-    localStorage.setItem(
-      "shoppingWorldCart",
-      JSON.stringify(cart)
-    );
+    saveCart(cart);
 
     window.dispatchEvent(
       new Event("cartUpdated")

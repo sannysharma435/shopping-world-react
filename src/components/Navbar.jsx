@@ -3,6 +3,7 @@ import "./Navbar.css";
 import { useEffect, useRef, useState } from "react";
 import { categories } from "../data/categories";
 import { getProducts } from "../services/productService";
+import { getCartItemCount, readCart } from "../services/cartService";
 
 function normalizeText(value) {
   return String(value || "")
@@ -209,9 +210,7 @@ function Navbar({ search = "", setSearch, user, theme, setTheme }) {
   }, [categoriesOpen, mobileMenuOpen]);
 
   const updateCartCount = () => {
-    const cart = JSON.parse(localStorage.getItem("shoppingWorldCart")) || [];
-    const count = cart.reduce((total, item) => total + (item.quantity || 0), 0);
-    setCartCount(count);
+    setCartCount(getCartItemCount(readCart()));
   };
 
   const updateWishlistCount = () => {

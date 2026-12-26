@@ -9,6 +9,7 @@ import "./ProductDetails.css";
 import Toast from "../components/Toast";
 import BuyNowModal from "../components/BuyNowModal";
 import { addRecentlyViewed } from "../services/recentActivityService";
+import { readCart, saveCart } from "../services/cartService";
 
 const API_URL =
     "https://shopping-world-react.onrender.com/api/products";
@@ -339,17 +340,15 @@ function ProductDetails() {
             return;
         }
 
-        const cart =
-            JSON.parse(
-                localStorage.getItem("shoppingWorldCart")
-            ) || [];
+        const cart = readCart();
 
         const existingProduct = cart.find(
             (item) => item.name === product.name
         );
 
         if (existingProduct) {
-            existingProduct.quantity += quantity;
+            existingProduct.quantity =
+                Number(existingProduct.quantity) + Number(quantity);
         } else {
             cart.push({
                 id: product.id,
@@ -362,10 +361,7 @@ function ProductDetails() {
             });
         }
 
-        localStorage.setItem(
-            "shoppingWorldCart",
-            JSON.stringify(cart)
-        );
+        saveCart(cart);
 
         window.dispatchEvent(
             new Event("cartUpdated")

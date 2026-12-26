@@ -4,11 +4,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 16px 20px;
     background: rgba(5, 7, 11, 0.82);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    z-index: 99998;
+    z-index: 20000;
     animation: modalOverlay 0.25s ease;
 }
 
@@ -16,7 +16,8 @@
     position: relative;
     width: 100%;
     max-width: 520px;
-    max-height: 90vh;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
     overflow-y: auto;
     padding: 28px;
     background: #05070b;
@@ -30,9 +31,10 @@
 }
 
 .buy-modal-close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
+    position: sticky;
+    top: 0;
+    float: right;
+    margin-bottom: -36px;
     width: 36px;
     height: 36px;
     border: 1px solid rgba(255, 255, 255, 0.08);
